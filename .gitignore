@@ -7,12 +7,27 @@ node_modules/
 *.[jJ][sS][oO][nN]
 *.xlsx
 *.xls
+*.xlsm
+*.xlsb
+~$*
 *.parquet
 *.csv
 *.pdf
 *.dta
 *.sas7bdat
 *.rds
+
+# Stata 日志、导出表格、图形与估计结果不进仓库
+*.log
+*.smcl
+*.rtf
+*.doc
+*.docx
+*.gph
+*.ster
+*.stjson
+*.stsem
+*.stpr
 *.zip
 *.rar
 *.7z

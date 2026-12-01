@@ -6,3 +6,18 @@
 
 # 我在做专业的基金资产定价研究，注意point in time原则，不要引入未来函数，任何数据上的异常需要和我汇报
 
+# 回归分析与顶刊（JF / JFE / RFS）表格展示规范（永久生效）
+- 优先使用本地 **StataNow 19.5 MP**（`/Applications/StataNow/StataMP.app/Contents/MacOS/stata-mp`）及已安装的实证包：`reghdfe`、`ftools`、`asreg`、`esttab`（`estout`）、`xtfmb`。
+- **Stata `.do` 代码简洁性与出表规范（永久生效）**：
+  - `.do` 文件必须极致简洁规范，**越少操作越好**，严禁使用 `postfile`、临时长表拼接或手工拼装 CSV 结果表；
+  - 统一使用 `eststo` + `esttab` 直接出表，并直接导出到**单个 Excel（`.xlsx`）工作簿，每张回归表占一个独立 Sheet**；**不要生成 `.rtf` 文件**。
+- **标准股价/资产定价回归设定**：
+  - 面板回归必须控制半年度时间固定效应（`Time FE`），基准设定应报告 **行业 × 时间交互固定效应（`Industry × Time FE`）**，标准误采用 **公司 × 时间双维聚类（Two-way Clustered SE, `vce(cluster stock_id period_id)`）**；
+  - 横截面资产定价基准报告 **标准 Fama-MacBeth (1973) 回归**（含行业固定效应）+ **Newey-West (HAC) $t$ 统计量**；
+  - 公司个体固定效应（`Firm FE`）仅作公司内稳健性参考，不作为跨截面股价预测主基准。
+- **顶级金融学期刊（JF / JFE / RFS）表格排版标准**：
+  1. **纵向模型列格式**：列为不同模型设定 `(1)`, `(2)`, `(3)`...，行为解释变量；第一行放点估计系数（保留 4 位小数）加显著性星号（`* p<0.10, ** p<0.05, *** p<0.01`），**正下方紧跟一行圆括号报告 $t$ 统计量**，例如 `0.0146***` 换行 `(5.41)`。
+  2. **规范表底摘要区**：每张回归表底部必须按顺序列明 `Controls`（`No`/`Yes`）、`Time FE`、`Industry FE`、`Industry × Time FE`、`Firm FE`（`Yes`/`No`）、`Observations`（带千分位逗号）与 `Adj. R²` / `Avg. R²`（保留 3 位小数）。
+  3. **规范表题与表注（Table Note）**：表前有清晰的英文/中文学术编号与标题（如 `Table 3` + `Panel A` / `Panel B`），表底附完整 Table Note 写明样本区间、样本筛选（如是否剔除金融业、是否缩尾）、被解释变量、核心解释变量、控制变量定义、标准误聚类/滞后阶数及显著性星号含义。
+
+
